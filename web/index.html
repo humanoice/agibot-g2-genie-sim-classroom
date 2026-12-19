@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fbf3e2" />
+    <title>AGIBOT G2 Lab · Humanoice</title>
+    <link rel="icon" href="/logo/logo_white_bg.jpg" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/assets/fonts/unbounded-latin-wght-normal.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/assets/lab.css" />
+    <script src="/assets/lab.js" defer></script>
+  </head>
+  <body>
+    <header id="toolbar" hidden>
+      <div class="wrap bar">
+        <div class="brand">
+          <span class="mark"
+            ><img src="/logo/logo_white_bg.jpg" alt="" width="34" height="34"
+          /></span>
+          Humanoice
+        </div>
+        <span class="edition">Genie Sim 4.0</span>
+        <button id="end" class="stop">End session</button>
+      </div>
+    </header>
+    <main id="gate">
+      <form id="login">
+        <input
+          id="password"
+          type="password"
+          aria-label="Class password"
+          placeholder="Enter password"
+          enterkeyhint="go"
+          autocomplete="current-password"
+          aria-describedby="message"
+          required
+        />
+        <button id="enter" type="submit" class="primary" disabled>
+          Enter Simulation
+        </button>
+        <p id="message" role="status" aria-atomic="true">Checking session…</p>
+      </form>
+    </main>
+    <main class="wrap" id="lab" hidden>
+      <article class="monitor">
+        <div class="row">
+          <h2>Agibot <em>G2</em></h2>
+          <output class="dot-label" id="status"></output>
+        </div>
+        <img id="view" draggable="false" alt="G2" width="768" height="432" />
+        <div class="row telemetry">
+          <small>Drag to orbit · Scroll to zoom</small>
+          <output id="pose"></output>
+        </div>
+        <p id="feedback" role="alert"></p>
+      </article>
+
+      <aside aria-label="Robot controls">
+        <article class="motion">
+          <div class="row">
+            <h2>Drive</h2>
+            <button class="stop" id="halt">Stop</button>
+          </div>
+          <div class="controls">
+            <div id="drive"></div>
+            <div id="actions">
+              <button id="start">Start</button>
+              <button id="reset">Reset</button>
+              <button id="wave">Wave</button>
+              <button id="dance">Dance</button>
+            </div>
+          </div>
+          <div class="tasks">
+            <button id="push">Push</button>
+            <button id="pick" class="primary">Pick cube</button>
+            <button id="place">Place</button>
+          </div>
+          <small>Hold a key or button · Space to stop</small>
+        </article>
+        <article class="joints">
+          <h2>Joint <em>control</em></h2>
+          <select aria-label="Joint" id="joint"></select>
+          <div class="row">
+            <input aria-label="Radians" type="range" step=".01" id="angle" />
+            <output id="rad" for="angle"></output>
+            <button id="move" class="primary">Move</button>
+          </div>
+        </article>
+        <article id="grips">
+          <h2>Grippers</h2>
+          <div
+            class="gripper"
+            role="group"
+            aria-labelledby="left"
+            data-arm="left"
+          >
+            <strong id="left">Left</strong>
+            <button data-opening="1">Open</button>
+            <button data-opening="0">Close</button>
+          </div>
+          <div
+            class="gripper"
+            role="group"
+            aria-labelledby="right"
+            data-arm="right"
+          >
+            <strong id="right">Right</strong>
+            <button data-opening="1">Open</button>
+            <button data-opening="0">Close</button>
+          </div>
+        </article>
+      </aside>
+    </main>
+  </body>
+</html>
