@@ -6,7 +6,7 @@ from cloud.image import FASTAPI, cache, worker_image
 
 app = modal.App("agibot-g2-genie-sim-classroom")
 db = modal.Dict.from_name("g2-classroom-sessions", create_if_missing=True)
-LIMIT = 2
+LIMIT = 15
 
 
 @app.function(

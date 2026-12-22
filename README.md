@@ -38,7 +38,9 @@ make kick SESSION=all       # end every active classroom session
 
 On this pilot, two workers started together in about a minute with a warm model cache. A cold build can take several minutes. The viewer targets 8 frames per second. The physics clock may run slower than wall time.
 
-The pilot admits **two simultaneous students**. Each gets one L40S, 4 CPU cores and 24 GiB of requested RAM. Adjust `LIMIT` in `cloud/app.py` before deploying to a larger class. Check [Modal pricing](https://modal.com/pricing) and workspace GPU limits first. The classroom stops a worker after three minutes without interaction, or 90 minutes total. Active operations keep it awake. End session stops billing for that worker once it exits. The gateway scales to zero. The model and compiled CUDA kernels are cached on the `g2-classroom-ae14ebba` Volume by the smoke test. Student workers mount it read-only and copy into private storage. Use a fresh cache name after changing the upstream pins.
+The classroom admits **up to 15 sessions**, including those still starting. Each simulation requests one L40S GPU, 4 CPU cores and 24 GiB of RAM. With a workspace quota of 10 GPUs, at most 10 simulations can run at once. The rest wait for a free GPU.
+
+Adjust `LIMIT` in `cloud/app.py` before deploying to a larger class. Check [Modal pricing](https://modal.com/pricing) and workspace GPU limits first. The classroom stops a worker after three minutes without interaction, or 90 minutes total. Active operations keep it awake. End session stops billing for that worker once it exits. The gateway scales to zero. The model and compiled CUDA kernels are cached on the `g2-classroom-ae14ebba` Volume by the smoke test. Student workers mount it read-only and copy into private storage. Use a fresh cache name after changing the upstream pins.
 
 ## First lesson
 
